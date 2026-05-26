@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Bản viết tiếng Việt từ bài chia sẻ Stanford CS153 Frontier Systems: The AI Native Company của Garry Tan và Diana Hu."
+    />
+    <title>Stanford CS153: Công ty AI-native</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f5f7;
+        --panel: rgba(255, 255, 255, 0.82);
+        --panel-solid: #ffffff;
+        --ink: #1d1d1f;
+        --muted: #6e6e73;
+        --line: rgba(0, 0, 0, 0.1);
+        --accent: #0071e3;
+        --accent-2: #5e5ce6;
+        --radius: 22px;
+        --shadow: 0 24px 70px rgba(0, 0, 0, 0.12);
+        --max: 1120px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 14% 6%, rgba(0, 113, 227, 0.13), transparent 30%),
+          radial-gradient(circle at 86% 10%, rgba(94, 92, 230, 0.14), transparent 28%),
+          linear-gradient(180deg, #fbfbfd 0%, var(--bg) 42%, #ffffff 100%);
+        color: var(--ink);
+        font-family:
+          -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+          "Segoe UI", sans-serif;
+        line-height: 1.58;
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.62);
+        background: rgba(250, 250, 252, 0.72);
+        backdrop-filter: blur(22px) saturate(180%);
+      }
+
+      .topbar-inner {
+        width: min(var(--max), calc(100% - 32px));
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 14px 0;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--ink);
+        font-size: 14px;
+        font-weight: 650;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+      }
+
+      .brand-mark {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: linear-gradient(145deg, #111827, #4b5563);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 12px;
+        font-weight: 750;
+      }
+
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 36px;
+        border-radius: 999px;
+        padding: 8px 14px;
+        font-size: 14px;
+        font-weight: 600;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.68);
+        color: var(--ink);
+      }
+
+      .pill.primary {
+        border-color: transparent;
+        background: var(--accent);
+        color: #fff;
+      }
+
+      .hero {
+        width: min(var(--max), calc(100% - 32px));
+        margin: 0 auto;
+        padding: 82px 0 44px;
+        text-align: center;
+      }
+
+      .eyebrow {
+        margin: 0 0 18px;
+        color: var(--accent);
+        font-size: 17px;
+        font-weight: 700;
+      }
+
+      h1 {
+        margin: 0 auto;
+        max-width: 980px;
+        font-size: clamp(46px, 8vw, 92px);
+        line-height: 0.96;
+        letter-spacing: -0.045em;
+        font-weight: 780;
+      }
+
+      .dek {
+        max-width: 760px;
+        margin: 24px auto 0;
+        color: var(--muted);
+        font-size: clamp(19px, 2.5vw, 27px);
+        line-height: 1.32;
+        letter-spacing: -0.012em;
+      }
+
+      .hero-actions {
+        margin-top: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .meta-strip {
+        width: min(920px, 100%);
+        margin: 46px auto 0;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--line);
+        box-shadow: 0 20px 56px rgba(0, 0, 0, 0.07);
+      }
+
+      .meta-item {
+        background: rgba(255, 255, 255, 0.76);
+        padding: 20px;
+        text-align: left;
+      }
+
+      .meta-label {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .meta-value {
+        display: block;
+        margin-top: 5px;
+        font-size: 17px;
+        font-weight: 680;
+        letter-spacing: -0.01em;
+      }
+
+      .video-band {
+        width: min(var(--max), calc(100% - 32px));
+        margin: 0 auto;
+        padding: 18px 0 58px;
+      }
+
+      .video-shell {
+        display: block;
+        position: relative;
+        overflow: hidden;
+        border-radius: 30px;
+        padding: 12px;
+        background: #111;
+        box-shadow: var(--shadow);
+      }
+
+      .video-frame {
+        position: relative;
+        overflow: hidden;
+        border-radius: 20px;
+        aspect-ratio: 16 / 9;
+        background:
+          linear-gradient(135deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.74)),
+          #000;
+      }
+
+      .video-frame img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.82;
+        transition: transform 0.5s ease, opacity 0.5s ease;
+      }
+
+      .video-shell:hover img {
+        transform: scale(1.025);
+        opacity: 0.92;
+      }
+
+      .play-panel {
+        position: absolute;
+        inset: auto 28px 28px 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        color: #fff;
+      }
+
+      .play-copy {
+        max-width: 620px;
+      }
+
+      .play-kicker {
+        display: block;
+        margin-bottom: 8px;
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 13px;
+        font-weight: 750;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .play-title {
+        display: block;
+        font-size: clamp(24px, 4vw, 44px);
+        line-height: 1.02;
+        letter-spacing: -0.035em;
+        font-weight: 760;
+      }
+
+      .play-button {
+        flex: 0 0 auto;
+        width: 82px;
+        height: 82px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: rgba(255, 255, 255, 0.9);
+        color: #111;
+        box-shadow: 0 18px 38px rgba(0, 0, 0, 0.28);
+      }
+
+      .play-button::before {
+        content: "";
+        width: 0;
+        height: 0;
+        margin-left: 6px;
+        border-top: 15px solid transparent;
+        border-bottom: 15px solid transparent;
+        border-left: 23px solid currentColor;
+      }
+
+      .layout {
+        width: min(var(--max), calc(100% - 32px));
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr);
+        gap: 34px;
+        align-items: start;
+        padding: 22px 0 96px;
+      }
+
+      .toc {
+        position: sticky;
+        top: 84px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--panel);
+        backdrop-filter: blur(18px) saturate(160%);
+        padding: 18px;
+      }
+
+      .toc-title {
+        margin: 0 0 10px;
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 750;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .toc a {
+        display: block;
+        padding: 8px 0;
+        color: #424245;
+        font-size: 14px;
+        line-height: 1.28;
+        border-top: 1px solid rgba(0, 0, 0, 0.06);
+      }
+
+      .article-card {
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        background: rgba(255, 255, 255, 0.86);
+        box-shadow: 0 22px 70px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+      }
+
+      article {
+        padding: clamp(28px, 5vw, 72px);
+      }
+
+      article h2 {
+        margin: 54px 0 14px;
+        font-size: clamp(30px, 4.8vw, 52px);
+        line-height: 1.04;
+        letter-spacing: -0.035em;
+      }
+
+      article h2:first-child {
+        margin-top: 0;
+      }
+
+      article h3 {
+        margin: 34px 0 8px;
+        font-size: 23px;
+        line-height: 1.16;
+        letter-spacing: -0.02em;
+      }
+
+      article p,
+      article li {
+        color: #333336;
+        font-size: 18px;
+      }
+
+      article p {
+        margin: 0 0 18px;
+      }
+
+      article ul,
+      article ol {
+        margin: 8px 0 26px;
+        padding-left: 24px;
+      }
+
+      article li {
+        margin: 8px 0;
+      }
+
+      article strong {
+        color: var(--ink);
+      }
+
+      .callout {
+        margin: 0 0 42px;
+        border-radius: 24px;
+        padding: 26px;
+        background: linear-gradient(135deg, rgba(0, 113, 227, 0.1), rgba(94, 92, 230, 0.1));
+        border: 1px solid rgba(0, 113, 227, 0.16);
+      }
+
+      .callout p {
+        margin: 0;
+        color: #1d1d1f;
+        font-size: 21px;
+        line-height: 1.42;
+        letter-spacing: -0.014em;
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 34px 0 48px;
+        color: var(--muted);
+        text-align: center;
+        font-size: 14px;
+      }
+
+      .loading,
+      .error {
+        color: var(--muted);
+        font-size: 18px;
+      }
+
+      @media (max-width: 860px) {
+        .topbar-inner {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .hero {
+          padding-top: 58px;
+        }
+
+        .meta-strip {
+          grid-template-columns: 1fr;
+        }
+
+        .layout {
+          grid-template-columns: 1fr;
+          gap: 18px;
+        }
+
+        .toc {
+          position: static;
+        }
+
+        article {
+          padding: 26px;
+        }
+
+        article p,
+        article li {
+          font-size: 17px;
+        }
+
+        .play-panel {
+          inset: auto 18px 18px 18px;
+        }
+
+        .play-button {
+          width: 58px;
+          height: 58px;
+        }
+
+        .play-button::before {
+          border-top-width: 11px;
+          border-bottom-width: 11px;
+          border-left-width: 17px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#top" aria-label="Về đầu trang">
+          <span class="brand-mark">AI</span>
+          <span>CS153 Notes</span>
+        </a>
+        <nav class="top-actions" aria-label="Liên kết chính">
+          <a class="pill" href="stanford-cs153-ai-native-company.md">Đọc Markdown</a>
+          <a class="pill primary" href="https://www.youtube.com/watch?v=Lri2LNYtERM" target="_blank" rel="noreferrer">
+            Xem trên YouTube
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">Stanford CS153 Frontier Systems</p>
+        <h1 id="page-title">Công ty AI-native</h1>
+        <p class="dek">
+          Bản viết tiếng Việt có biên tập từ bài chia sẻ của Garry Tan và Diana Hu về startup,
+          agent, skill, memory, eval và cách AI thay đổi cấu trúc công ty.
+        </p>
+        <div class="hero-actions">
+          <a class="pill primary" href="#video">Xem bài chia sẻ</a>
+          <a class="pill" href="#article">Đọc nội dung</a>
+        </div>
+        <div class="meta-strip" aria-label="Thông tin tóm tắt">
+          <div class="meta-item">
+            <span class="meta-label">Diễn giả</span>
+            <span class="meta-value">Garry Tan · Diana Hu</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Chủ đề</span>
+            <span class="meta-value">AI-native company</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Định dạng</span>
+            <span class="meta-value">Bài viết tiếng Việt</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="video" class="video-band" aria-label="Video bài chia sẻ">
+        <a class="video-shell" href="https://www.youtube.com/watch?v=Lri2LNYtERM" target="_blank" rel="noreferrer">
+          <div class="video-frame">
+            <img
+              src="https://i.ytimg.com/vi/Lri2LNYtERM/maxresdefault.jpg"
+              alt="Thumbnail bài chia sẻ Stanford CS153 Frontier Systems: The AI Native Company"
+            />
+            <span class="play-panel">
+              <span class="play-copy">
+                <span class="play-kicker">YouTube</span>
+                <span class="play-title">Xem bài chia sẻ gốc</span>
+              </span>
+              <span class="play-button" aria-hidden="true"></span>
+            </span>
+          </div>
+        </a>
+      </section>
+
+      <section class="layout" id="article">
+        <aside class="toc" aria-label="Mục lục">
+          <p class="toc-title">Mục lục</p>
+          <div id="toc-links"></div>
+        </aside>
+        <div class="article-card">
+          <article>
+            <div class="callout">
+              <p>
+                Một công ty AI-native không chỉ dùng AI như công cụ phụ trợ. Nó thiết kế lại
+                cách ra quyết định, vận hành và học hỏi quanh agent, bộ nhớ và vòng phản hồi.
+              </p>
+            </div>
+            <div id="content" class="loading">Đang tải nội dung...</div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>Biên tập từ transcript tự động. Nguồn video: YouTube.</div>
+    </footer>
+
+    <script>
+      const source = "stanford-cs153-ai-native-company.md";
+      const content = document.getElementById("content");
+      const toc = document.getElementById("toc-links");
+
+      const escapeHtml = (value) =>
+        value
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+
+      const inline = (value) =>
+        escapeHtml(value)
+          .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+          .replace(/`(.+?)`/g, "<code>$1</code>");
+
+      const slugify = (value) =>
+        value
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/đ/g, "d")
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "");
+
+      function renderMarkdown(markdown) {
+        const lines = markdown.split(/\r?\n/);
+        const blocks = [];
+        const headings = [];
+        let list = null;
+        let paragraph = [];
+
+        const flushParagraph = () => {
+          if (!paragraph.length) return;
+          blocks.push(`<p>${inline(paragraph.join(" "))}</p>`);
+          paragraph = [];
+        };
+
+        const flushList = () => {
+          if (!list) return;
+          blocks.push(`<${list.type}>${list.items.map((item) => `<li>${inline(item)}</li>`).join("")}</${list.type}>`);
+          list = null;
+        };
+
+        for (const rawLine of lines) {
+          const line = rawLine.trim();
+          if (!line) {
+            flushParagraph();
+            flushList();
+            continue;
+          }
+
+          const heading = /^(#{1,3})\s+(.+)$/.exec(line);
+          if (heading) {
+            flushParagraph();
+            flushList();
+            const level = heading[1].length;
+            if (level === 1) continue;
+            const text = heading[2];
+            const id = slugify(text);
+            headings.push({ id, text, level });
+            blocks.push(`<h${level} id="${id}">${inline(text)}</h${level}>`);
+            continue;
+          }
+
+          const bullet = /^-\s+(.+)$/.exec(line);
+          if (bullet) {
+            flushParagraph();
+            if (!list || list.type !== "ul") {
+              flushList();
+              list = { type: "ul", items: [] };
+            }
+            list.items.push(bullet[1]);
+            continue;
+          }
+
+          const ordered = /^\d+\.\s+(.+)$/.exec(line);
+          if (ordered) {
+            flushParagraph();
+            if (!list || list.type !== "ol") {
+              flushList();
+              list = { type: "ol", items: [] };
+            }
+            list.items.push(ordered[1]);
+            continue;
+          }
+
+          paragraph.push(line);
+        }
+
+        flushParagraph();
+        flushList();
+
+        content.classList.remove("loading");
+        content.innerHTML = blocks.join("\n");
+        toc.innerHTML = headings
+          .filter((heading) => heading.level === 2)
+          .map((heading) => `<a href="#${heading.id}">${inline(heading.text)}</a>`)
+          .join("");
+      }
+
+      fetch(source)
+        .then((response) => {
+          if (!response.ok) throw new Error(`Không tải được ${source}`);
+          return response.text();
+        })
+        .then(renderMarkdown)
+        .catch((error) => {
+          content.classList.remove("loading");
+          content.classList.add("error");
+          content.textContent = error.message;
+        });
+    </script>
+  </body>
+</html>
